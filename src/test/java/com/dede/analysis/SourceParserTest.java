@@ -139,4 +139,42 @@ class SourceParserTest {
 
         assertThat(graphService.findNodeById("res:Constants.TEASER")).isPresent();
     }
+
+    private String sessionFlag(Path dir, String body) throws IOException {
+        GraphService graphService = createService();
+        SourceParser parser = new SourceParser(graphService);
+        Path file = dir.resolve("Model.java");
+        Files.writeString(file, "package com.example;\nimport javax.jcr.Session;\npublic class Model {\n" + body + "\n}\n");
+        parser.parse(file);
+        return graphService.findNodeById("class:com.example.Model").orElseThrow()
+            .getProperties().get(SourceParser.PROP_SESSION_FOR_QUERY_BUILDER_ONLY);
+    }
+
+    @Test
+    void sessionPassedDirectlyToCreateQueryIsMarkedQueryBuilderOnly(@TempDir Path dir) throws IOException {
+        assertThat(sessionFlag(dir, """
+            Object find(Object qb, Object rr, Object group) {
+                return qb.createQuery(group, rr.adaptTo(Session.class)).getResult();
+            }""")).isEqualTo("true");
+    }
+
+    @Test
+    void sessionVariableOnlyNullCheckedAndPassedToCreateQueryIsMarked(@TempDir Path dir) throws IOException {
+        assertThat(sessionFlag(dir, """
+            Object find(Object qb, Object rr, Object group) {
+                Session session = rr.adaptTo(Session.class);
+                if (session == null) { return null; }
+                return qb.createQuery(group, session);
+            }""")).isEqualTo("true");
+    }
+
+    @Test
+    void sessionUsedForJcrWorkIsNotMarked(@TempDir Path dir) throws IOException {
+        assertThat(sessionFlag(dir, """
+            Object find(Object qb, Object rr, Object group) throws Exception {
+                Session session = rr.adaptTo(Session.class);
+                session.getNode("/content").remove();
+                return qb.createQuery(group, session);
+            }""")).isNull();
+    }
 }

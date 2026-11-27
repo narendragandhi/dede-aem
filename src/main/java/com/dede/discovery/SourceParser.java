@@ -30,6 +30,8 @@ public class SourceParser implements ProjectParser {
 
     /** On method nodes: source line ranges, "begin-end[,begin-end...]" (several for overloads). */
     public static final String PROP_LINES = "lines";
+    /** Class property: every adaptTo(Session.class) only feeds QueryBuilder.createQuery(). */
+    public static final String PROP_SESSION_FOR_QUERY_BUILDER_ONLY = "jcr.sessionForQueryBuilderOnly";
 
 
     private static final Logger log = LoggerFactory.getLogger(SourceParser.class);
@@ -289,6 +291,18 @@ public class SourceParser implements ProjectParser {
             }
         });
 
+        // A Session obtained only to hand to QueryBuilder.createQuery(..., session) is the
+        // documented QueryBuilder API, not direct JCR work; record it so the readiness check can tell.
+        List<MethodCallExpr> sessionAdapts = type.findAll(MethodCallExpr.class).stream()
+            .filter(call -> call.getNameAsString().equals("adaptTo"))
+            .filter(call -> call.getArguments().stream()
+                .anyMatch(arg -> arg.toString().matches("(javax\\.jcr\\.)?Session\\.class")))
+            .toList();
+        if (!sessionAdapts.isEmpty() && sessionAdapts.stream().allMatch(SourceParser::isQueryBuilderArgument)) {
+            graphService.findNodeById(classNode.getId()).orElse(classNode)
+                .getProperties().put(PROP_SESSION_FOR_QUERY_BUILDER_ONLY, "true");
+        }
+
         type.getFields().forEach(field -> {
             field.getVariables().forEach(v -> {
                 String fieldType = v.getTypeAsString();
@@ -370,6 +384,45 @@ public class SourceParser implements ProjectParser {
             graphService.addNode(calledNode);
             graphService.addEdge(methodNode, calledNode, RelationshipType.CALLS);
         });
+    }
+
+    /**
+     * True if the adaptTo(Session.class) result is passed straight to createQuery(...), or stored in
+     * a local variable that is only ever passed to createQuery(...) or null-checked.
+     */
+    static boolean isQueryBuilderArgument(MethodCallExpr adaptTo) {
+        com.github.javaparser.ast.Node expr = adaptTo;
+        while (expr.getParentNode().orElse(null) instanceof CastExpr
+                || expr.getParentNode().orElse(null) instanceof EnclosedExpr) {
+            expr = expr.getParentNode().get();
+        }
+        com.github.javaparser.ast.Node parent = expr.getParentNode().orElse(null);
+        if (isCreateQueryArgument(parent, expr)) {
+            return true;
+        }
+        if (parent instanceof com.github.javaparser.ast.body.VariableDeclarator var) {
+            String name = var.getNameAsString();
+            com.github.javaparser.ast.Node scope = var.findAncestor(MethodDeclaration.class)
+                .map(m -> (com.github.javaparser.ast.Node) m).orElse(null);
+            if (scope == null) {
+                return false;
+            }
+            List<NameExpr> uses = scope.findAll(NameExpr.class, n -> n.getNameAsString().equals(name));
+            return !uses.isEmpty() && uses.stream().allMatch(use -> {
+                com.github.javaparser.ast.Node useParent = use.getParentNode().orElse(null);
+                return isCreateQueryArgument(useParent, use)
+                    || (useParent instanceof BinaryExpr bin && (bin.getLeft().isNullLiteralExpr()
+                        || bin.getRight().isNullLiteralExpr()));
+            });
+        }
+        return false;
+    }
+
+    private static boolean isCreateQueryArgument(com.github.javaparser.ast.Node parent,
+                                                 com.github.javaparser.ast.Node arg) {
+        return parent instanceof MethodCallExpr call
+            && call.getNameAsString().equals("createQuery")
+            && call.getArguments().stream().anyMatch(a -> a == arg);
     }
 
     private Optional<String> getAttribute(AnnotationExpr a, String attrName) {

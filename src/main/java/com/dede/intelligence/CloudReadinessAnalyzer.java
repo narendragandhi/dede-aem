@@ -132,6 +132,13 @@ public class CloudReadinessAnalyzer {
                 // Check for direct JCR usage in models
                 for (Relationship edge : graph.outgoingEdgesOf(node)) {
                     CodeNode target = graph.getEdgeTarget(edge);
+                    boolean queryBuilderSession = edge.getType() == RelationshipType.DYNAMIC_ADAPTS_TO
+                        && target.getName().matches("(javax\\.jcr\\.)?Session")
+                        && "true".equals(node.getProperties().get(
+                            com.dede.discovery.SourceParser.PROP_SESSION_FOR_QUERY_BUILDER_ONLY));
+                    if (queryBuilderSession) {
+                        continue; // QueryBuilder.createQuery() requires a Session: not direct JCR work
+                    }
                     if (target.getName().contains("Session") || target.getName().contains("Node")) {
                         issues.add(new CloudIssue(
                             Severity.MEDIUM,

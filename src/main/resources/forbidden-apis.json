@@ -3,13 +3,13 @@
   "lastUpdated": "2025-03-24",
   "description": "AEM Cloud Service code quality rules, forbidden APIs, deprecated patterns, and path restrictions. Based on Cloud Manager CodeQuality-rules-latest-CS.xlsx and Adobe Experience League documentation.",
   "references": [
-    "https://experienceleague.adobe.com/docs/experience-manager-cloud-service/assets/CodeQuality-rules-latest-CS.xlsx",
+    "https://cdn.experienceleague.adobe.com/assets/Adobe-Enterprise-Docs/experience-manager-cloud-service.en/main/help/implementing/cloud-manager/assets/CodeQuality-rules-latest-CS.xlsx",
     "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/using-cloud-manager/test-results/custom-code-quality-rules",
     "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/using-cloud-manager/test-results/code-quality-testing",
-    "https://experienceleague.adobe.com/docs/experience-manager-cloud-service/content/migration-journey/refactoring-tools/overview.html",
+    "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/migration-journey/refactoring-tools/overview-refactoring-tools",
     "https://experienceleague.adobe.com/docs/experience-manager-cloud-service/content/implementing/developing/aem-project-content-package-structure.html",
     "https://experienceleague.adobe.com/docs/experience-manager-cloud-service/content/implementing/deploying/configuring-osgi.html",
-    "https://experienceleague.adobe.com/docs/experience-manager-cloud-service/content/security/service-users.html",
+    "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/security/best-practices-for-sling-service-user-mapping-and-service-user-definition",
     "https://github.com/wttech/AEM-Rules-for-SonarQube"
   ],
   "categories": [

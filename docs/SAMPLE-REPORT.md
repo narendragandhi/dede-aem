@@ -96,7 +96,7 @@ org.apache.sling.serviceusermapping.impl.ServiceUserMapperImpl
 
 **Remediation:**
 - Use `org.apache.sling.serviceusermapping.impl.ServiceUserMapperImpl.amended-<name>` instead
-- Reference: [Service User Mapping](https://experienceleague.adobe.com/docs/experience-manager-cloud-service/content/security/service-users.html)
+- Reference: [Service User Mapping](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/security/best-practices-for-sling-service-user-mapping-and-service-user-definition)
 
 ---
 

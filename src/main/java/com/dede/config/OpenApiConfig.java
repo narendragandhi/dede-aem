@@ -34,7 +34,7 @@ public class OpenApiConfig {
                     """)
                 .contact(new Contact()
                     .name("Dede-Java Team")
-                    .url("https://github.com/dede-java"))
+                    .url("https://github.com/narendragandhi/dede-aem"))
                 .license(new License()
                     .name("Apache 2.0")
                     .url("https://www.apache.org/licenses/LICENSE-2.0")))

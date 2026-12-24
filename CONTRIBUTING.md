@@ -141,7 +141,7 @@ public enum NodeType {
 
 ### 3. Add to Scanner
 
-Register your parser in `DedeJavaScanner.java` to be invoked during analysis.
+Register your parser in `ProjectScanner.java` to be invoked during analysis.
 
 ### 4. Add Cloud Readiness Rules (if applicable)
 

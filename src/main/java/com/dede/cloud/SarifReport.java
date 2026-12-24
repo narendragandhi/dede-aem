@@ -15,11 +15,11 @@ import java.util.stream.Collectors;
 public class SarifReport {
 
     private static final String SARIF_SCHEMA =
-        "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json";
+        "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json";
     private static final String SARIF_VERSION = "2.1.0";
     private static final String TOOL_NAME    = "dede-java";
     private static final String TOOL_VERSION = "2.0.0";
-    private static final String TOOL_URI     = "https://github.com/dede-java/dede-java";
+    private static final String TOOL_URI     = "https://github.com/narendragandhi/dede-aem";
 
     private final List<ForbiddenApiScanner.ForbiddenApiViolation> violations;
     private final Path projectRoot;

@@ -25,7 +25,7 @@ mvn test
 ```
 src/main/java/com/dede/
 ├── api/              # REST API controllers (GraphController)
-├── analysis/         # Source parsing & analysis
+├── cli/              # CLI options and runtime join (CliOptions, RuntimeJoin)
 ├── cloud/            # Cloud readiness analysis (ForbiddenApiScanner, OakPalValidator)
 ├── config/           # Application configuration
 ├── discovery/        # Project scanning & parsing (ProjectScanner, SourceParser)
@@ -33,9 +33,13 @@ src/main/java/com/dede/
 ├── exception/        # Exception handling
 ├── intelligence/     # AI insights & vulnerability analysis
 ├── knowledge/        # Knowledge base (GovernanceEngine)
+├── mcp/              # MCP server over stdio (McpServer, DedeTools)
 ├── osgi/             # OSGi-specific analysis
+├── runtime/          # Runtime overlay (OTLP traces, request/error logs)
 └── security/         # Security analysis
 ```
+
+Independent modules: `dede-aem-bundle/` (AEM OSGi bundle) and `dede-maven-plugin/` (Maven gate).
 
 ## Key Files
 

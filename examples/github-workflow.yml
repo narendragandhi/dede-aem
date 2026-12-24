@@ -14,6 +14,8 @@ on:
     branches: [main, develop]
   push:
     branches: [main]
+  schedule:
+    - cron: '0 4 * * 1'
   workflow_dispatch:  # Allows manual triggering
 
 jobs:
@@ -121,10 +123,11 @@ jobs:
 #           java-version: '21'
 #           distribution: 'temurin'
 #
-#       - name: Download Dede-Java
+#       - name: Build Dede-Java
 #         run: |
-#           curl -L https://github.com/narendragandhi/dede-aem/releases/latest/download/dede-java-exec.jar -o dede.jar
+#           git clone https://github.com/narendragandhi/dede-aem.git /tmp/dede-aem
+#           mvn -f /tmp/dede-aem/pom.xml clean package -DskipTests
 #
 #       - name: Run Analysis
 #         run: |
-#           java -jar dede.jar . --profiles aem --cloud-readiness --security
+#           java -jar /tmp/dede-aem/target/dede-java-0.0.1-SNAPSHOT-exec.jar . --profiles aem --cloud-readiness --security

@@ -191,7 +191,7 @@ public class BpaReportGenerator {
         if (msg.contains("admin")) {
             return "Replace loginAdministrative/getAdministrativeResourceResolver with " +
                    "ServiceUserMapped and properly configured service users. " +
-                   "See: https://experienceleague.adobe.com/docs/experience-manager-cloud-service/content/security/service-users.html";
+                   "See: https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/security/best-practices-for-sling-service-user-mapping-and-service-user-definition";
         }
         if (msg.contains("resourceresolver")) {
             return "Always close ResourceResolver using try-with-resources or explicit close(). " +

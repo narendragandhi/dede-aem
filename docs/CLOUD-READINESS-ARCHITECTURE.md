@@ -172,9 +172,9 @@ The `forbidden-apis.json` file is the single source of truth:
 |----------|----------|---------|-------------|
 | INTERNAL_API | CRITICAL | `com.day.cq.*.impl` | Public API interfaces |
 | ADMIN_SESSION | CRITICAL | `loginAdministrative()` | Service users |
-| DEPRECATED_REPLICATION | HIGH | `Replicator` | Sling Content Distribution |
-| DEPRECATED_WORKFLOW | HIGH | `WorkflowSession` | Sling Jobs |
-| DEPRECATED_DAM | HIGH | `AssetManager.createAsset()` | Asset Compute |
+| DEPRECATED_REPLICATION | HIGH | `AgentManager`, `ReplicationQueue` | `Replicator` API or Sling Content Distribution |
+| DEPRECATED_WORKFLOW | HIGH | `com.day.cq.workflow.WorkflowSession` | `com.adobe.granite.workflow` |
+| DEPRECATED_DAM | HIGH | `class X extends AbstractAssetHandler` | Asset Compute |
 | LOCAL_BINARY_STORAGE | CRITICAL | `getDataStore()` | Standard JCR Binary API |
 
 ## OSGi Configuration Validation
@@ -208,19 +208,21 @@ The `forbidden-apis.json` file is the single source of truth:
 
 ## Getting Started
 
+Build the executable JAR with `mvn clean package`, then:
+
 ### Run Analysis
 ```bash
-./gradlew bootRun --args="analyze /path/to/aem-project"
+java -jar target/dede-java-0.0.1-SNAPSHOT-exec.jar /path/to/aem-project
 ```
 
-### Validate Packages Only
+### Include Content-Package Validation
 ```bash
-./gradlew bootRun --args="validate-packages /path/to/aem-project"
+java -jar target/dede-java-0.0.1-SNAPSHOT-exec.jar /path/to/aem-project --extended-checks
 ```
 
 ### Generate Report
 ```bash
-./gradlew bootRun --args="report /path/to/aem-project --format html"
+java -jar target/dede-java-0.0.1-SNAPSHOT-exec.jar /path/to/aem-project --json dede-report.json
 ```
 
 ## Extending the Catalog
@@ -258,7 +260,7 @@ src/main/java/com/dede/cloud/
 
 ## References
 
-- [AEM as a Cloud Service Migration Guide](https://experienceleague.adobe.com/docs/experience-manager-cloud-service/content/migration-journey/refactoring-tools/overview.html)
+- [AEM as a Cloud Service Migration Guide](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/migration-journey/refactoring-tools/overview-refactoring-tools)
 - [Content Package Structure](https://experienceleague.adobe.com/docs/experience-manager-cloud-service/content/implementing/developing/aem-project-content-package-structure.html)
 - [OSGi Configuration](https://experienceleague.adobe.com/docs/experience-manager-cloud-service/content/implementing/deploying/configuring-osgi.html)
 - [OakPal Documentation](https://adamcin.github.io/oakpal/)

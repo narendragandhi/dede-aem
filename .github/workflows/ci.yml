@@ -72,6 +72,9 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
+      - name: Compile (SpotBugs needs bytecode)
+        run: mvn -B -DskipTests test-compile
+
       - name: Run SpotBugs (security gate)
         run: mvn spotbugs:check -B
 

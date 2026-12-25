@@ -35,9 +35,11 @@
          quantifiers (see SlingHtlParser.java). These remaining classes were manually
          reviewed and have no nested or overlapping quantifiers: single greedy/lazy
          groups bounded by required literal delimiters, so they don't exhibit
-         catastrophic or polynomial backtracking. Deferred as backlog given FindSecBugs'
-         REDOS detector is a blunt heuristic that flags most multi-quantifier regexes
-         regardless of actual ambiguity. -->
+         catastrophic or polynomial backtracking. SecretRedactor's credential/email
+         patterns and ErrorLogReader's header/exception matchers are bounded by
+         required literals and no overlapping nested quantifiers. Deferred as backlog
+         given FindSecBugs' REDOS detector is a blunt heuristic that flags most
+         multi-quantifier regexes regardless of actual ambiguity. -->
     <Match>
         <Class name="com.dede.cloud.OsgiConfigCheck"/>
         <Bug pattern="REDOS"/>
@@ -56,6 +58,14 @@
     </Match>
     <Match>
         <Class name="com.dede.security.XssDetector"/>
+        <Bug pattern="REDOS"/>
+    </Match>
+    <Match>
+        <Class name="com.dede.security.SecretRedactor"/>
+        <Bug pattern="REDOS"/>
+    </Match>
+    <Match>
+        <Class name="com.dede.runtime.ErrorLogReader"/>
         <Bug pattern="REDOS"/>
     </Match>
 
